@@ -1,6 +1,7 @@
 #![recursion_limit = "256"]
 
-/// AI coding agent detection, shared with nominal-streaming so every Nominal client reports the same values.
+/// AI coding agent detection, shared with nominal-streaming so every Nominal client reports the
+/// same values.
 pub use nominal_streaming::ai_agent;
 pub mod config;
 pub mod core;

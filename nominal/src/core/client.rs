@@ -3,10 +3,8 @@ use std::sync::Arc;
 use conjure_http::client::ConjureRuntime;
 use conjure_object::BearerToken;
 use conjure_runtime::{Agent, Client, UserAgent};
-
 use nominal_api::objects::api::rids::WorkspaceRid;
-use nominal_streaming::client::ConjureClient;
-use nominal_streaming::client::ProductAgent;
+use nominal_streaming::client::{ConjureClient, ProductAgent};
 
 use crate::config::{Config, Profile};
 use crate::core::rid::parse_rid;
@@ -313,20 +311,20 @@ mod tests {
         assert!(client.users().who_am_i().await.is_err());
 
         let requests = server.received_requests().await.unwrap();
-        assert!(!requests.is_empty());
-        for request in requests {
-            let user_agent = request.headers.get("user-agent").unwrap().to_str().unwrap();
-            let tokens: Vec<&str> = user_agent.split_whitespace().collect();
-            assert_eq!(tokens[0], "nominal-cli/1.2.3", "{user_agent:?}");
-            assert!(
-                tokens.last().unwrap().starts_with("conjure-rust-runtime/"),
-                "{user_agent:?}"
-            );
-            assert_eq!(
-                request.headers.get(crate::ai_agent::AI_AGENT_HEADER),
-                Some(&crate::ai_agent::ai_agent_header_value()),
-            );
-        }
+        let [request] = requests.as_slice() else {
+            panic!("expected one request: {requests:?}");
+        };
+        let user_agent = request.headers.get("user-agent").unwrap().to_str().unwrap();
+        let tokens: Vec<&str> = user_agent.split_whitespace().collect();
+        assert_eq!(tokens[0], "nominal-cli/1.2.3", "{user_agent:?}");
+        assert!(
+            tokens.last().unwrap().starts_with("conjure-rust-runtime/"),
+            "{user_agent:?}"
+        );
+        assert_eq!(
+            request.headers.get(crate::ai_agent::AI_AGENT_HEADER),
+            Some(&crate::ai_agent::ai_agent_header_value()),
+        );
     }
 
     #[test]
