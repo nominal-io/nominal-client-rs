@@ -43,10 +43,47 @@ pub(crate) fn load_profile(flag: Option<&str>) -> anyhow::Result<Profile> {
         .ok_or_else(|| anyhow::anyhow!("Profile '{profile_name}' not found"))
 }
 
+/// The CLI's product name in the `User-Agent` header.
+const USER_AGENT_NAME: &str = "nominal-cli";
+
 pub(crate) fn load_client(flag: Option<&str>) -> anyhow::Result<NominalClient> {
     let profile = load_profile(flag)?;
     NominalClientBuilder::from_profile_config(&profile)
-        .user_agent("nominal-cli", env!("CARGO_PKG_VERSION"))
+        .user_agent(USER_AGENT_NAME, env!("CARGO_PKG_VERSION"))
         .build()
         .context("Failed to create client")
+}
+
+/// An HTTP client for raw API calls; requests send `nominal-cli/<version>` as their user agent.
+pub(crate) fn http_client() -> anyhow::Result<reqwest::Client> {
+    reqwest::Client::builder()
+        .user_agent(format!("{USER_AGENT_NAME}/{}", env!("CARGO_PKG_VERSION")))
+        .build()
+        .context("failed to create HTTP client")
+}
+
+#[cfg(test)]
+mod tests {
+    use wiremock::matchers::any;
+    use wiremock::{Mock, MockServer, ResponseTemplate};
+
+    #[tokio::test]
+    async fn raw_api_requests_send_the_cli_as_user_agent() {
+        let server = MockServer::start().await;
+        Mock::given(any())
+            .respond_with(ResponseTemplate::new(200).set_body_string("{}"))
+            .mount(&server)
+            .await;
+
+        super::api::send_request("GET", &format!("{}/api/x", server.uri()), None, "token")
+            .await
+            .unwrap();
+
+        let requests = server.received_requests().await.unwrap();
+        assert_eq!(requests.len(), 1);
+        assert_eq!(
+            requests[0].headers.get("user-agent").unwrap(),
+            &format!("nominal-cli/{}", env!("CARGO_PKG_VERSION"))
+        );
+    }
 }
