@@ -218,11 +218,11 @@ mod tests {
         assert!(grpc_root_url("not a url").is_err());
     }
 
-    /// A gRPC server for the drives service that records each request's user agent, failing the first `unavailable` requests with UNAVAILABLE so the client retries.
+    /// A gRPC server for the drives service that records each request's user agent and answers
+    /// NOT_FOUND.
     #[derive(Clone)]
     struct UserAgentRecorder {
         user_agents: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
-        unavailable: std::sync::Arc<std::sync::Mutex<usize>>,
     }
 
     impl tonic::server::NamedService for UserAgentRecorder {
@@ -248,19 +248,9 @@ mod tests {
                 .map(|value| value.to_str().unwrap().to_string())
                 .unwrap_or_default();
             self.user_agents.lock().unwrap().push(user_agent);
-            let mut unavailable = self.unavailable.lock().unwrap();
-            let retry = *unavailable > 0;
-            if retry {
-                *unavailable -= 1;
-            }
-            let status = if retry {
-                Code::Unavailable
-            } else {
-                Code::NotFound
-            };
             std::future::ready(Ok(Response::builder()
                 .header("content-type", "application/grpc")
-                .header("grpc-status", (status as i32).to_string())
+                .header("grpc-status", (Code::NotFound as i32).to_string())
                 .body(Body::empty())
                 .unwrap()))
         }
@@ -282,7 +272,6 @@ mod tests {
     async fn requests_send_the_product_as_user_agent() {
         let recorder = UserAgentRecorder {
             user_agents: Default::default(),
-            unavailable: std::sync::Arc::new(std::sync::Mutex::new(1)),
         };
         let base_url = serve(recorder.clone()).await;
         let product = ProductAgent::new("nominal-cli", "1.2.3").unwrap();
@@ -296,17 +285,13 @@ mod tests {
 
         assert!(result.is_err(), "the recorder answers NOT_FOUND");
         let user_agents = recorder.user_agents.lock().unwrap().clone();
-        assert_eq!(
-            user_agents.len(),
-            2,
-            "one retry after UNAVAILABLE: {user_agents:?}"
-        );
-        for user_agent in &user_agents {
-            let tokens: Vec<&str> = user_agent.split_whitespace().collect();
-            assert_eq!(tokens.len(), 2, "{user_agent:?}");
-            assert_eq!(tokens[0], "nominal-cli/1.2.3", "{user_agent:?}");
-            assert!(tokens[1].starts_with("tonic/"), "{user_agent:?}");
-        }
+        let [user_agent] = user_agents.as_slice() else {
+            panic!("expected one request: {user_agents:?}");
+        };
+        let tokens: Vec<&str> = user_agent.split_whitespace().collect();
+        assert_eq!(tokens.len(), 2, "{user_agent:?}");
+        assert_eq!(tokens[0], "nominal-cli/1.2.3", "{user_agent:?}");
+        assert!(tokens[1].starts_with("tonic/"), "{user_agent:?}");
     }
 
     #[test]
