@@ -5,7 +5,6 @@ use std::time::Duration;
 use chrono::{DateTime, Utc};
 use conjure_http::client::{AsyncService, ConjureRuntime};
 use conjure_object::{BearerToken, SafeLong};
-use conjure_runtime::Client;
 use futures::{Stream, TryStreamExt};
 use nominal_api::clients::scout::checklistexecution::api::{
     AsyncChecklistExecutionService, AsyncChecklistExecutionServiceClient,
@@ -31,6 +30,7 @@ use nominal_api::objects::scout::rids::api::{
     AssetRid, ChecklistRid, LabelsFilter, PropertiesFilter,
 };
 use nominal_api::objects::scout::run::api::Duration as ApiDuration;
+use nominal_streaming::client::ConjureClient;
 
 use crate::core::rid::{parse_rid, rid_to_string};
 use crate::core::utils::paginate_stream;
@@ -407,8 +407,8 @@ fn duration_to_api(d: Duration) -> Result<ApiDuration> {
 
 /// Client for checklist collection operations (get, search) and streaming attachment.
 pub struct ChecklistsClient {
-    checks_service: AsyncChecklistServiceClient<Client>,
-    execution_service: AsyncChecklistExecutionServiceClient<Client>,
+    checks_service: AsyncChecklistServiceClient<ConjureClient>,
+    execution_service: AsyncChecklistExecutionServiceClient<ConjureClient>,
     token: BearerToken,
     workspace_rid: Option<WorkspaceRid>,
     app_base_url: String,
@@ -416,7 +416,7 @@ pub struct ChecklistsClient {
 
 impl ChecklistsClient {
     pub(crate) fn new(
-        client: Client,
+        client: ConjureClient,
         runtime: &Arc<ConjureRuntime>,
         token: BearerToken,
         workspace_rid: Option<WorkspaceRid>,
