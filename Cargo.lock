@@ -1922,9 +1922,9 @@ dependencies = [
 
 [[package]]
 name = "nominal-streaming"
-version = "0.11.2"
+version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "60d4b2063720864c08d4fe91573eb40366199543d89581ee507ac47f3b33d716"
+checksum = "5b98569faf2cfcda84157119cb9c8d64123d7ce27fa5d0cfbb1b34e1fc902640"
 dependencies = [
  "apache-avro",
  "async-channel",
