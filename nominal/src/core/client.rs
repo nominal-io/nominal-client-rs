@@ -233,7 +233,11 @@ impl NominalClientBuilder {
             })?;
         let bearer_token = create_bearer_token(&self.token)?;
         let client = create_client(&self.base_url, &user_agent)?;
-        let grpc = crate::core::grpc::GrpcConnection::connect_lazy(&self.base_url, &bearer_token)?;
+        let grpc = crate::core::grpc::GrpcConnection::connect_lazy(
+            &self.base_url,
+            &bearer_token,
+            &user_agent,
+        )?;
         let workspace_rid = self
             .workspace_rid
             .as_deref()
