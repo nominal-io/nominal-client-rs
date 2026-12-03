@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.1](https://github.com/nominal-io/nominal-client-rs/compare/nominal-v0.8.0...nominal-v0.8.1) - 2026-12-03
+
+### Added
+
+- report the AI coding agent in an X-Nominal-AI-Agent header ([#239](https://github.com/nominal-io/nominal-client-rs/pull/239))
+- identify the SDK and CLI in gRPC and raw API user agents ([#246](https://github.com/nominal-io/nominal-client-rs/pull/246))
+
+### Fixed
+
+- *(drives)* send the client's workspace when putting a drive file ([#244](https://github.com/nominal-io/nominal-client-rs/pull/244))
+
+### Other
+
+- *(deps)* bump dirs from 6.0.0 to 7.0.0 ([#245](https://github.com/nominal-io/nominal-client-rs/pull/245))
+
+## [0.8.1](https://github.com/nominal-io/nominal-client-rs/compare/nominal-v0.8.0...nominal-v0.8.1) - 2026-12-03
+
+### Added
+
+- report the AI coding agent in an X-Nominal-AI-Agent header ([#239](https://github.com/nominal-io/nominal-client-rs/pull/239))
+- identify the SDK and CLI in gRPC and raw API user agents ([#246](https://github.com/nominal-io/nominal-client-rs/pull/246))
+
+### Fixed
+
+- *(drives)* send the client's workspace when putting a drive file ([#244](https://github.com/nominal-io/nominal-client-rs/pull/244))
+
+### Other
+
+- *(deps)* bump dirs from 6.0.0 to 7.0.0 ([#245](https://github.com/nominal-io/nominal-client-rs/pull/245))
+
 ## [0.8.0](https://github.com/nominal-io/nominal-client-rs/compare/nominal-v0.7.2...nominal-v0.8.0) - 2026-11-24
 
 ### Added
