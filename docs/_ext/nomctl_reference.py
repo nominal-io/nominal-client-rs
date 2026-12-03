@@ -7,6 +7,7 @@ to a nomctl binary to use that instead. The pages aren't committed, and a page i
 when its text changes, so live preview doesn't rebuild in a loop.
 """
 
+import json
 import os
 import re
 import subprocess
@@ -50,6 +51,16 @@ def block(text: str) -> str:
     return f"```text\n{text}\n```\n"
 
 
+def front_matter(command: str, text: str) -> str:
+    """Return front matter that gives the page a description: the command and the first line of its help.
+
+    The page's own text is all inside code blocks, which dev.nominal.io doesn't take a description from.
+    """
+    summary = text.splitlines()[0].strip().rstrip(".")
+    description = json.dumps(f"{command}: {summary}.", ensure_ascii=False)
+    return f"---\nmyst:\n  html_meta:\n    description: {description}\n---\n"
+
+
 def write(path: Path, text: str) -> None:
     if not path.exists() or path.read_text(encoding="utf-8") != text:
         path.write_text(text, encoding="utf-8", newline="\n")
@@ -66,7 +77,9 @@ def generate(app: Sphinx) -> None:
     for depth, command, text in found[1:]:
         top = command.split()[1]
         # a top-level command is its page's title; deeper commands are headings under it
-        pages.setdefault(top, []).append(f"\n{'#' * (depth - 1)} {command}\n\n{block(text)}")
+        if top not in pages:
+            pages[top] = [front_matter(command, text)]
+        pages[top].append(f"\n{'#' * (depth - 1)} {command}\n\n{block(text)}")
 
     out.mkdir(parents=True, exist_ok=True)
     index = [
@@ -79,7 +92,7 @@ def generate(app: Sphinx) -> None:
     ]
     write(out / "index.md", "".join(index))
     for top, parts in pages.items():
-        write(out / f"{top}.md", "".join(parts).lstrip("\n"))
+        write(out / f"{top}.md", "".join(parts))
     # commands nomctl dropped lose their page
     for stale in set(out.glob("*.md")) - {out / "index.md", *(out / f"{top}.md" for top in pages)}:
         stale.unlink()
