@@ -26,7 +26,7 @@ let api = async_conjure_client("nominal", profile.base_url().parse()?, &ProductA
 let runtime = Arc::new(ConjureRuntime::default());
 ```
 
-Each service's client is in `nominal::streaming::api::clients`, and its requests and responses are in `nominal::streaming::api::objects`. Each client method is an endpoint of the same name in the [REST API reference](https://dev.nominal.io/api/), such as `create_event` for [Create event](https://dev.nominal.io/api/legacy/event-service/#create-event). The reference writes fields in camelCase, such as `assetRids` for `asset_rids`.
+Each service's client is in `nominal::streaming::api::clients`, and its requests and responses are in `nominal::streaming::api::objects`. Each client method is an endpoint of the same name in the [REST API reference](https://dev.nominal.io/api/), such as `create_event` for [Create event](https://dev.nominal.io/api/legacy/event-service/create-event/). The reference writes fields in camelCase, such as `assetRids` for `asset_rids`.
 
 ## Create an event
 
@@ -110,7 +110,7 @@ let checklist = AsyncChecklistServiceClient::new(api.clone(), &runtime)
 println!("{}", checklist.rid());
 ```
 
-[`CreateCheckRequest`](https://dev.nominal.io/api/rest/checklist-service/#createcheckrequest) lists a check's fields, and [`UnresolvedCheckCondition`](https://dev.nominal.io/api/rest/checklist-service/#unresolvedcheckcondition) the other kinds of condition.
+[`CreateCheckRequest`](https://dev.nominal.io/api/rest/checklist-service/types-c/#createcheckrequest) lists a check's fields, and [`UnresolvedCheckCondition`](https://dev.nominal.io/api/rest/checklist-service/types-u/#unresolvedcheckcondition) the other kinds of condition.
 
 ## Execute a checklist on a run
 
@@ -154,4 +154,4 @@ let failed = review
 println!("{failed} of {} checks failed", review.check_evaluations().len());
 ```
 
-[`AutomaticCheckEvaluationState`](https://dev.nominal.io/api/rest/data-review-service/#automaticcheckevaluationstate) lists the other states a check can be in.
+[`AutomaticCheckEvaluationState`](https://dev.nominal.io/api/rest/data-review-service/types/#automaticcheckevaluationstate) lists the other states a check can be in.
