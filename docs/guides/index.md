@@ -16,7 +16,7 @@
 
 - [Upload files](upload.md): upload a file, and wait for Nominal to ingest it, whether natively or with an extractor.
 - [Stream data](stream.md): send points to a dataset as your program produces them.
-- [Drives and files](drives.md): find or create drives, and list and download their files.
+- [Drives and files](drives.md): find or create drives, and put, list, and download their files.
 
 ## Review data
 
