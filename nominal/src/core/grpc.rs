@@ -7,7 +7,7 @@ use conjure_object::BearerToken;
 use futures::future::poll_fn;
 use http::{Request, Response};
 use http_body_util::{BodyExt, Full};
-use rand::Rng;
+use rand::RngExt;
 use tonic::metadata::{Ascii, MetadataValue};
 use tonic::service::{Interceptor, interceptor::InterceptedService};
 use tonic::transport::{Channel, ClientTlsConfig};
