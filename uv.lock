@@ -426,7 +426,7 @@ docs = [
 [[package]]
 name = "nominal-sphinx-theme"
 version = "0.1.0"
-source = { git = "https://github.com/nominal-io/nominal-sphinx-theme#c4544e05c5d2ed3983b3bc8426b62f0b2aad725f" }
+source = { git = "https://github.com/nominal-io/nominal-sphinx-theme#344e6c364b5955278509c85273647bae957bcc12" }
 dependencies = [
     { name = "myst-parser" },
     { name = "shibuya" },
