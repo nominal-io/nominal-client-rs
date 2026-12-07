@@ -1827,7 +1827,7 @@ dependencies = [
 
 [[package]]
 name = "nominal"
-version = "0.8.1"
+version = "0.8.2"
 dependencies = [
  "bytes",
  "chrono",
@@ -1891,7 +1891,7 @@ dependencies = [
 
 [[package]]
 name = "nominal-cli"
-version = "0.8.1"
+version = "0.8.2"
 dependencies = [
  "anyhow",
  "bytes",
