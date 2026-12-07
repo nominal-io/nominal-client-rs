@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.2](https://github.com/nominal-io/nominal-client-rs/compare/nominal-v0.8.1...nominal-v0.8.2) - 2026-12-07
+
+### Other
+
+- update Cargo.lock dependencies
+
+## [0.8.2](https://github.com/nominal-io/nominal-client-rs/compare/nominal-v0.8.1...nominal-v0.8.2) - 2026-12-07
+
+### Other
+
+- *(deps)* bump rand from 0.9.2 to 0.10.1 ([#237](https://github.com/nominal-io/nominal-client-rs/pull/237))
+
 ## [0.8.1](https://github.com/nominal-io/nominal-client-rs/compare/nominal-v0.8.0...nominal-v0.8.1) - 2026-12-03
 
 ### Added
