@@ -58,6 +58,7 @@ let client = nominal::NominalClient::from_profile("default")?;
 | Upload a CSV into a new dataset | {rust:method}`📄 <IngestClient::upload_csv>` | `client.ingest().upload_csv("test.csv", DatasetCreate::new("Engine test 1"), CsvIngest::new(Timestamp::iso8601("timestamp"))).await?` |
 | Wait for the upload's ingest job | {rust:method}`📄 <IngestClient::wait_for_ingest_job>` | `client.ingest().wait_for_ingest_job(job.rid()).await?` |
 | Get a drive by name | {rust:method}`📄 <DrivesClient::get_by_id>` | `client.drives().get_by_id("test-reports").await?` |
+| Put a file in a drive | {rust:method}`📄 <DriveFilesClient::put>` | `client.files(drive.rid()).put("run-12.pdf", "reports/run-12.pdf", UploadOptions::new()).await?` |
 | List a drive folder | {rust:method}`📄 <DriveFilesClient::list>` | `client.files(drive.rid()).list("reports", false).await?` |
 
 ## Workbooks

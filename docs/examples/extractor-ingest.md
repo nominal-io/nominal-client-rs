@@ -1,7 +1,7 @@
 # Ingest with an extractor
 
 {.lead}
-Upload a file that a [containerized extractor](https://dev.nominal.io/extractors/) reads, and ingest it into a new dataset, through the REST API. Like every file, it goes through two steps: an [upload](https://dev.nominal.io/api/rest/upload-service/#upload-file), then an [ingest](https://dev.nominal.io/api/rest/ingest-service/#ingest).
+Upload a file that a [containerized extractor](https://dev.nominal.io/extractors/) reads, and ingest it into a new dataset, through the REST API. Like every file, it goes through two steps: an [upload](https://dev.nominal.io/api/rest/upload-service/upload-file/), then an [ingest](https://dev.nominal.io/api/rest/ingest-service/ingest/).
 
 Replace the file name, the extractor's RID and its input's environment variable with your own. The extractor must be registered in the dataset's workspace, which here is your profile's.
 

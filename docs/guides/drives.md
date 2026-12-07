@@ -36,16 +36,25 @@ for drive in client.drives().list(false).await? { // false leaves out archived d
 
 ## Put a file
 
-Put a file in a drive through the REST API. Follow the [Put a file in a drive](../examples/drive-put.md) example to upload it, then place it at a path in the drive.
+{rust:method}`files <NominalClient::files>` returns an object for accessing one drive's files. {rust:method}`put <DriveFilesClient::put>` uploads a local file and places it at a path in the drive.
+
+```rust
+use nominal::core::UploadOptions;
+
+let drive_files = client.files(drive.rid());
+
+// This fails if a file is already at the path
+let file = drive_files.put("run-12.pdf", "reports/run-12.pdf", UploadOptions::new()).await?;
+println!("{} ({} bytes)", file.path(), file.size_bytes());
+```
 
 ## List a folder
 
-{rust:method}`files <NominalClient::files>` returns an object for accessing one drive's files.
+{rust:method}`list <DriveFilesClient::list>` returns the files and folders in one folder of the drive.
 
 ```rust
 use nominal::core::FileEntry;
 
-let drive_files = client.files(drive.rid());
 for entry in drive_files.list("reports", false).await? { // false leaves out removed files
     match entry {
         FileEntry::File(file) => println!("{} ({} bytes)", file.path(), file.size_bytes()),
